@@ -1,6 +1,6 @@
-# Simple Calculator
+#  Calculator
 
-A simple calculator built with HTML, CSS and JavaScript.
+A  calculator built with HTML, CSS and JavaScript.
 
 ## Features
 
@@ -30,7 +30,3 @@ Calculator/
 
 Open the index.html file in your browser.
 
-## About
-
-This project was created to practice basic HTML,
-CSS, JavaScript and DOM manipulation.
