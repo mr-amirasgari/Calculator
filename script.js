@@ -9,29 +9,48 @@ function clearDisplay() {
 }
 
 function calculate() {
-    let parts = display.value.match(/^(\d+)([+\-*/])(\d+)$/);
+    let expression = display.value;
 
-    if (parts == null) {
+    if (!/^-?\d+(\.\d+)?([+\-*/]\d+(\.\d+)?)*$/.test(expression)) {
         return;
     }
 
-    let a = Number(parts[1]);
-    let op = parts[2];
-    let b = Number(parts[3]);
+    let parts = expression.match(/^-?\d+(\.\d+)?|\d+(\.\d+)?|[+\-*/]/g);
 
-    if (op == "+") {
-        display.value = a + b;
+    // ضرب و تقسیم
+    for (let i = 1; i < parts.length; i += 2) {
+
+        let a = Number(parts[i - 1]);
+        let op = parts[i];
+        let b = Number(parts[i + 1]);
+
+        if (op == "*") {
+            parts.splice(i - 1, 3, a * b);
+            i -= 2;
+        }
+
+        if (op == "/") {
+            parts.splice(i - 1, 3, a / b);
+            i -= 2;
+        }
     }
 
-    if (op == "-") {
-        display.value = a - b;
+    // جمع و تفریق
+    let result = Number(parts[0]);
+
+    for (let i = 1; i < parts.length; i += 2) {
+
+        let op = parts[i];
+        let b = Number(parts[i + 1]);
+
+        if (op == "+") {
+            result += b;
+        }
+
+        if (op == "-") {
+            result -= b;
+        }
     }
 
-    if (op == "*") {
-        display.value = a * b;
-    }
-
-    if (op == "/") {
-        display.value = b == 0 ? "Error" : a / b;
-    }
+    display.value = isFinite(result) ? result : "Error";
 }
